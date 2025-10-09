@@ -3,21 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Quote Generator | VoidDev</title>
+    <title>Random Quote | VoidDev</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <div Quote>
-        <span class="quote"></span> - <span class="author"></span>
+    <div class="Quote">
+        <span class="quote">Fetching quote...</span>&nbsp;
+        <span class="author"></span>
     </div>
     <script>
-        const quoteDisplay = document.getElementByClassName("quote");
-        const authorDisplay = document.getElementByClassName("author");
+        const quoteDisplay = document.querySelector(".quote");
+        const authorDisplay = document.querySelector(".author");
 
-        fetch("https://zenquotes.io/api/random")
+       fetch("https://api.allorigins.win/get?url=" + encodeURIComponent("https://zenquotes.io/api/random"))
             .then(response => response.json())
-            .then(result => {
-                quoteDisplay.innerText(result[0])
+            .then(data => {
+                const result = JSON.parse(data.contents);
+                quoteDisplay.textContent = '"' + result[0].q + '"';
+                authorDisplay.textContent = "- " + result[0].a;
+                console.log(result);
+            })
+            .catch(error => {
+                quoteDisplay.textContent = '"' + error + '"'
+                authorDisplay.textContent = "- Error"
+                console.error("Error while fetching quote: " + error)
             })
     </script>
 </body>
